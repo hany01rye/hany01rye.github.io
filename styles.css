@@ -168,7 +168,11 @@ li + li { margin-top: .72em; }
     paint-order: stroke fill;
 }
 #awards .placement { color: #c52228; }
-#awards .silver { color: #4b5159; }
+#awards .silver {
+    color: #c0c0c0;
+    -webkit-text-stroke: .8px #66707d;
+    paint-order: stroke fill;
+}
 
 footer {
     display: flex;
