@@ -1,61 +1,220 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" id="top">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Academic Homepage</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yi Han (韩一)</title>
+    <meta name="description" content="Yi Han’s research on embodied brains, vision-language models (VLMs), and Robot Use Agents. Publications, education, internships and awards.">
     <link rel="stylesheet" href="styles.css">
+    <script src="figures.js" defer></script>
 </head>
 <body>
     <header>
-        <h1>Yi Han (韩一)</h1>
-        <nav>
-            <ul>
-                <li><a href="#about">About</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#internships">Internships</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+        <h1>Yi Han <span>(<span lang="zh-Hans">韩一</span>)</span></h1>
+        <nav aria-label="Sections">
+            <a href="#about">About</a>
+            <a href="#publications">Publications</a>
+            <a href="#education">Education</a>
+            <a href="#internships">Internships</a>
+            <a href="#awards">Awards</a>
         </nav>
     </header>
 
     <main>
         <section id="about">
+            <img class="portrait" src="assets/yi-han.webp" width="800" height="800" alt="Yi Han beside his TIGeR poster">
             <h2>About Me</h2>
-            <p>This is my personal introduction. More content will be added later. I am a researcher focused on artificial intelligence and robotics.</p>
+            <div>
+                <p>I am a master’s student in software engineering at Beihang University. My research focuses on embodied brains, vision-language models (VLMs), and Robot Use Agents. I welcome correspondence and discussion on these topics.</p>
+                <address>
+                    <a href="mailto:hany01@foxmail.com">hany01@foxmail.com</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="https://github.com/hany01rye">GitHub</a>
+                </address>
+            </div>
         </section>
 
         <section id="publications">
             <h2>Publications</h2>
-            <ul>
-                <li><a href="TIGeR/index.html">TIGeR: Tool-Integrated Geometric Reasoning in Vision-Language Models for Robotics</a></li>
-                <li>More publications will be added here...</li>
-            </ul>
+            <article>
+                <a class="figure" href="assets/papers/tiger.webp" aria-label="Enlarge the TIGeR figure">
+                    <img src="assets/papers/thumbs/tiger.webp" width="752" height="450" alt="TIGeR uses code to localize objects, reason across camera views and compute distances.">
+                </a>
+                <div>
+                    <h3><a href="TIGeR/index.html">TIGeR: Tool-Integrated Geometric Reasoning in Vision-Language Models for Robotics</a></h3>
+                    <p class="authors"><strong>Yi Han</strong>, Enshen Zhou, Shanyu Rong, Jingkun An, Pengwei Wang, Zhongyuan Wang, Cheng Chi, Lu Sheng, and Shanghang Zhang</p>
+                    <p><cite><a href="https://doi.org/10.1109/ICRA57385.2026.11696750" title="IEEE International Conference on Robotics and Automation">ICRA 2026</a></cite>, pp. 22570–22577</p>
+                    <p class="resources">
+                        <a href="https://arxiv.org/pdf/2510.07181">[Paper]</a>
+                        <a href="TIGeR/index.html">[Project]</a>
+                        <a href="https://github.com/hany01rye/tiger">[Code]</a>
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <a class="figure" href="assets/papers/roborefer.webp" aria-label="Enlarge the RoboRefer figure">
+                    <img src="assets/papers/thumbs/roborefer.webp" width="752" height="399" alt="RoboRefer follows spatial instructions to select a sushi plate and move an apple.">
+                </a>
+                <div>
+                    <h3><a href="https://zhoues.github.io/RoboRefer/">RoboRefer: Towards Spatial Referring with Reasoning in Vision-Language Models for Robotics</a></h3>
+                    <p class="authors">Enshen Zhou, Jingkun An, Cheng Chi, <strong>Yi Han</strong>, Shanyu Rong, Chi Zhang, Pengwei Wang, Zhongyuan Wang, Tiejun Huang, Lu Sheng, and Shanghang Zhang</p>
+                    <p><cite><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/29416b66c2149872b9d1415a3fd2c5e0-Abstract-Conference.html" title="Advances in Neural Information Processing Systems, published April 2026">NeurIPS 2025</a></cite>, vol. 38, pp. 28404–28481 (2026)</p>
+                    <p class="resources">
+                        <a href="https://arxiv.org/pdf/2506.04308">[Paper]</a>
+                        <a href="https://zhoues.github.io/RoboRefer/">[Project]</a>
+                        <a href="https://github.com/Zhoues/RoboRefer">[Code]</a>
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <a class="figure" href="assets/papers/sapave.webp" aria-label="Enlarge the SaPaVe figure">
+                    <img src="assets/papers/thumbs/sapave.webp" width="752" height="285" loading="lazy" alt="SaPaVe moves the camera to see around obstacles during real and simulated manipulation tasks.">
+                </a>
+                <div>
+                    <h3><a href="https://lmzpai.github.io/SaPaVe/">SaPaVe: Towards Active Perception and Manipulation in Vision-Language-Action Models for Robotics</a></h3>
+                    <p class="authors">Mengzhen Liu, Enshen Zhou, Cheng Chi, <strong>Yi Han</strong>, Shanyu Rong, Liming Chen, Pengwei Wang, Zhongyuan Wang, and Shanghang Zhang</p>
+                    <p><cite><a href="https://openaccess.thecvf.com/content/CVPR2026/html/Liu_SaPaVe_Towards_Active_Perception_and_Manipulation_in_Vision-Language_Action_Models_CVPR_2026_paper.html" title="IEEE/CVF Conference on Computer Vision and Pattern Recognition">CVPR 2026</a></cite>, pp. 37164–37174</p>
+                    <p class="resources">
+                        <a href="https://arxiv.org/pdf/2603.12193">[Paper]</a>
+                        <a href="https://lmzpai.github.io/SaPaVe/">[Project]</a>
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <a class="figure" href="assets/papers/spatial-trace.webp" aria-label="Enlarge the spatial tracing figure">
+                    <img src="assets/papers/thumbs/spatial-trace.webp" width="752" height="263" loading="lazy" alt="A robot plans a three-dimensional watering path over flowers at different heights.">
+                </a>
+                <div>
+                    <h3><a href="https://zhoues.github.io/RoboTracer/">Towards Spatial Trace with Reasoning in Vision-Language Models for Robotics</a></h3>
+                    <p class="authors">Enshen Zhou, Yibo Li, Jingkun An, Jiayuan Zhang, Shanyu Rong, Mengzhen Liu, <strong>Yi Han</strong>, Yuheng Ji, Huajie Tan, Jiawei He, Pengwei Wang, Zhongyuan Wang, Cheng Chi, Lu Sheng, and Shanghang Zhang</p>
+                    <p><cite><a href="https://doi.org/10.1007/978-3-032-36969-7_21" title="European Conference on Computer Vision">ECCV 2026</a></cite>, pp. 380–400</p>
+                    <p class="resources">
+                        <a href="https://arxiv.org/pdf/2512.13660">[Paper]</a>
+                        <a href="https://zhoues.github.io/RoboTracer/">[Project]</a>
+                        <a href="https://github.com/Zhoues/RoboTracer">[Code]</a>
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <a class="figure" href="assets/papers/activearena.webp" aria-label="Enlarge the ActiveArena figure">
+                    <img src="assets/papers/thumbs/activearena.webp" width="752" height="335" loading="lazy" alt="Two ActiveArena tasks seen from the robot’s camera and a third-person view.">
+                </a>
+                <div>
+                    <h3><a href="https://leeibo.github.io/ActiveArena/">ActiveArena: Benchmarking and Understanding Active Perception in Robotic Manipulation</a></h3>
+                    <p class="authors">Yibo Li, Enshen Zhou, Rui Chen, Yanjun Ding, Mengzhen Liu, <strong>Yi Han</strong>, Jiabo Zhan, Lipeng Wang, Shanghang Zhang, and Lu Sheng</p>
+                    <p><cite>arXiv preprint</cite> <a href="https://arxiv.org/abs/2609.24124">arXiv:2609.24124</a>, 2026</p>
+                    <p class="resources">
+                        <a href="https://arxiv.org/pdf/2609.24124">[Paper]</a>
+                        <a href="https://leeibo.github.io/ActiveArena/">[Project]</a>
+                        <a href="https://github.com/leeibo/ActiveArena">[Code]</a>
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <a class="figure" href="assets/papers/robobrain-2-5.webp" aria-label="Enlarge the RoboBrain 2.5 figure">
+                    <img src="assets/papers/thumbs/robobrain-2-5.webp" width="752" height="478" loading="lazy" alt="RoboBrain 2.5 results for 3D spatial reasoning and estimating progress over time.">
+                </a>
+                <div>
+                    <h3><a href="https://superrobobrain.github.io/">RoboBrain 2.5: Depth in Sight, Time in Mind</a></h3>
+                    <p class="authors">Huajie Tan, Enshen Zhou, Zhiyu Li, Yijie Xu, Yuheng Ji, Xiansheng Chen, Cheng Chi, Pengwei Wang, Huizhu Jia, Yulong Ao, …, <strong>Yi Han</strong>, et al.</p>
+                    <p><cite>arXiv preprint</cite> <a href="https://arxiv.org/abs/2601.14352">arXiv:2601.14352</a>, 2026</p>
+                    <p class="resources">
+                        <a href="https://arxiv.org/pdf/2601.14352">[Paper]</a>
+                        <a href="https://superrobobrain.github.io/">[Project]</a>
+                        <a href="https://github.com/FlagOpen/RoboBrain2.5">[Code]</a>
+                    </p>
+                </div>
+            </article>
+
+            <article>
+                <a class="figure" href="assets/papers/robobrain-2-0.webp" aria-label="Enlarge the RoboBrain 2.0 figure">
+                    <img src="assets/papers/thumbs/robobrain-2-0.webp" width="752" height="444" loading="lazy" alt="RoboBrain 2.0 compared with other models on spatial and temporal benchmarks.">
+                </a>
+                <div>
+                    <h3><a href="https://superrobobrain.github.io/robobrainv2/index.html">RoboBrain 2.0 Technical Report</a></h3>
+                    <p class="authors">BAAI RoboBrain Team, Mingyu Cao, Huajie Tan, Yuheng Ji, Xiansheng Chen, Minglan Lin, Zhiyu Li, Zhou Cao, Pengwei Wang, Enshen Zhou, <strong>Yi Han</strong>, et al.</p>
+                    <p><cite>arXiv preprint</cite> <a href="https://arxiv.org/abs/2507.02029">arXiv:2507.02029</a>, 2025</p>
+                    <p class="resources">
+                        <a href="https://arxiv.org/pdf/2507.02029">[Paper]</a>
+                        <a href="https://superrobobrain.github.io/robobrainv2/index.html">[Project]</a>
+                        <a href="https://github.com/FlagOpen/RoboBrain2.5/tree/main/rb_v2.0">[Code]</a>
+                    </p>
+                </div>
+            </article>
         </section>
 
         <section id="education">
             <h2>Education</h2>
-            <ul>
-                <li><strong>Beihang University</strong> — B.Eng. in Computer Science, 2021–Present</li>
-            </ul>
+            <div class="degree">
+                <div class="dated">
+                    <h3>Beihang University, China</h3>
+                    <span>Sep. 2025 – Jun. 2028 (expected)</span>
+                </div>
+                <p><em>Master’s student in Software Engineering (academic track)</em></p>
+                <p>Advised by <a href="https://lucassheng.github.io/" title="盛律"><strong>Lu Sheng</strong></a></p>
+            </div>
+            <div class="degree">
+                <div class="dated">
+                    <h3>Beihang University, China</h3>
+                    <span>Sep. 2020 – Jun. 2025</span>
+                </div>
+                <p><em>Bachelor’s degree in Software Engineering</em></p>
+                <p>Comprehensive assessment score 3.896, college rank 6/179</p>
+            </div>
         </section>
 
         <section id="internships">
             <h2>Internships</h2>
+            <div class="dated">
+                <img src="assets/logos/baai.png" alt="" width="180" height="180">
+                <div>
+                    <h3><a href="https://www.baai.ac.cn/">Beijing Academy of Artificial Intelligence (BAAI)</a></h3>
+                    <p>Research Intern</p>
+                </div>
+                <span>Jan. 2025 – Jun. 2026</span>
+            </div>
+            <div class="dated">
+                <img src="assets/logos/agibot.png" alt="" width="175" height="180">
+                <div>
+                    <h3><a href="https://www.agibot.com/">AgiBot</a></h3>
+                    <p>Research Intern</p>
+                </div>
+                <span>Jul. 2025 – Sep. 2026</span>
+            </div>
+        </section>
+
+        <section id="awards">
+            <h2>Awards</h2>
             <ul>
-                <li><strong>Beijing Academy of Artificial Intelligence</strong> — Research Intern, 2025.01-present</li>
+                <li><div class="dated">
+                    <p>China Collegiate Programming Contest (CCPC), Harbin<br><strong class="gold">Gold Award</strong>, <strong class="placement">4th place</strong></p>
+                    <span>2021</span>
+                </div></li>
+                <li><div class="dated">
+                    <p>ACM-ICPC Asia Regional Contest, Jinan<br><strong class="gold">Gold Award</strong></p>
+                    <span>2022</span>
+                </div></li>
+                <li><div class="dated">
+                    <p>2nd Humanoid Robot Games, Hotel Reception<br><strong class="silver">Silver Medal</strong></p>
+                    <span>2026</span>
+                </div></li>
             </ul>
         </section>
-
-        <section id="contact">
-            <h2>Contact</h2>
-            <p>Email: hany01@buaa.edu.cn | hany01dxx@gmail.com</p>
-        </section>
     </main>
-
     <footer>
-        <p>&copy; 2025 Yi Han's Homepage. All rights reserved.</p>
+        <span>© 2026 Yi Han</span>
+        <a href="#top">Back to top ↑</a>
     </footer>
+    <dialog aria-labelledby="figure-title">
+        <form method="dialog"><button aria-label="Close figure" autofocus>×</button></form>
+        <p id="figure-title"></p>
+        <div id="figure-view" tabindex="0" role="region" aria-label="Paper figure"></div>
+        <button type="button" aria-controls="figure-view">Zoom in</button>
+    </dialog>
 </body>
 </html>

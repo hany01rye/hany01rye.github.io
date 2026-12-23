@@ -1,221 +1,278 @@
-/* 全局样式：去光影，留留白，走古早极简 */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+/* Latin Modern's optical sizes match the title, section and text faces in a TeX article. */
+@font-face {
+    font-family: "Latin Modern";
+    src: url("assets/fonts/roman-regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Latin Modern";
+    src: url("assets/fonts/roman-bold.woff2") format("woff2");
+    font-weight: bold;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Latin Modern";
+    src: url("assets/fonts/roman-italic.woff2") format("woff2");
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Latin Modern Display";
+    src: url("assets/fonts/display-regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Latin Modern Caps";
+    src: url("assets/fonts/caps-regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Latin Modern Mono";
+    src: url("assets/fonts/mono-regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Name Song";
+    src: url("assets/fonts/song-regular.woff2") format("woff2");
+    unicode-range: U+4E00, U+97E9;
+    font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+html {
+    background: white;
+    color: #141414;
+    --link: #153f88;
 }
 
 body {
-    font-family: "Times New Roman", Georgia, "Songti SC", serif;
-    line-height: 1.7;
-    color: #2c241b;
-    background-color: #f2eee3;
-    letter-spacing: 0.2px;
-}
-
-/* 头部样式 */
-header {
-    padding: 2.5rem 0 1.5rem;
-    text-align: center;
-    border-bottom: 1px dashed #9b8c7f;
-    background: linear-gradient(180deg, #f8f4ea 0%, #f2eee3 100%);
-}
-
-header h1 {
-    font-size: 2.25rem;
-    font-weight: 400;
-    letter-spacing: 1px;
-}
-
-/* 导航样式 */
-nav {
-    margin-top: 1.25rem;
-}
-
-nav ul {
-    list-style: none;
-    display: inline-flex;
-    gap: 1.5rem;
-}
-
-nav li {
-    position: relative;
-}
-
-nav li + li::before {
-    content: "·";
-    position: absolute;
-    left: -0.95rem;
-    color: #9b8c7f;
-}
-
-nav a {
-    color: #4b3e2f;
-    text-decoration: none;
-    padding: 0.25rem 0.35rem;
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-nav a:hover {
-    color: #2c241b;
-    border-color: #2c241b;
-}
-
-/* 主内容区域 */
-main {
-    max-width: 860px;
+    max-width: 60rem;
     margin: 0 auto;
-    padding: 3rem 1.25rem 4rem;
-    background: #f8f4ea;
-    border: 1px solid #d7cdbc;
-    border-top: none;
-    box-shadow: 0 0 0 1px #f2eee3 inset;
+    padding: 3rem 5.4rem;
+    font: 1.05rem/1.48 "Latin Modern", "Times New Roman", serif;
+    font-kerning: normal;
 }
 
-/* 章节样式 */
-section {
-    margin: 2.5rem 0;
+h1, h2, h3, p, ul { margin: 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover, button:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+
+header { text-align: center; }
+
+h1 {
+    font: 2.7rem/1.2 "Latin Modern Display", "Times New Roman", serif;
 }
 
-section h2 {
-    color: #3c3227;
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 1rem;
-    display: inline-block;
-    padding-bottom: 0.35rem;
-    border-bottom: 1px solid #c1b5a5;
+h1 > span { font-size: .77em; white-space: nowrap; }
+
+h1 [lang] {
+    font: .89em "Name Song", "Songti SC", SimSun, serif;
+    vertical-align: .04em;
 }
 
-section p {
-    font-size: 1rem;
-    line-height: 1.9;
-    margin-bottom: 0.75rem;
-    color: #4a4034;
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-top: 1.55em;
+    border-block: 1px solid;
+    font-family: "Latin Modern Caps", "Times New Roman", serif;
 }
 
-/* 列表对齐：让项目与小标题左对齐留出缩进 */
-main ul {
-    padding-left: 1.2rem;
-    list-style-position: outside;
+nav a { padding: .4em .25em; color: inherit; }
+nav a:hover, h3 a:hover, cite a:hover { color: var(--link); }
+
+main { counter-reset: section; }
+section { margin-top: 1.85em; scroll-margin-top: 1.5em; }
+
+h2 {
+    margin-bottom: .6em;
+    font-size: 1.48em;
+    line-height: 1.2;
+    counter-increment: section;
 }
 
-main li {
-    margin-bottom: 0.4rem;
-    color: #4a4034;
-}
+h2::before { content: counter(section); margin-right: .9em; }
+h3 { font-size: 1.06em; line-height: 1.25; text-wrap: pretty; }
+h3 a, cite a { color: inherit; }
 
-/* 项目网格 */
-.project-grid {
+#about {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 1.25rem;
-    margin-top: 1.5rem;
+    grid-template-columns: 1fr 9.4em;
+    grid-template-rows: auto 1fr;
+    column-gap: 2em;
 }
 
-.project-card {
-    background: #f8f4ea;
-    border: 1px solid #d7cdbc;
-    padding: 1.4rem 1.25rem;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+.portrait {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    width: 100%;
+    height: auto;
 }
 
-.project-card:hover {
-    transform: translateY(-4px);
-    border-color: #bcae9c;
+#about p { text-align: justify; text-wrap: pretty; }
+address { margin-top: .6em; font-style: normal; }
+address span { margin: 0 .55em; }
+address a[href^="mailto:"] { font-family: "Latin Modern Mono", "Courier New", monospace; }
+
+article {
+    display: grid;
+    grid-template-columns: 31% 1fr;
+    align-items: center;
+    column-gap: 1.55em;
+    font-size: .92em;
+    line-height: 1.36;
 }
 
-.project-card h3 {
-    color: #3c3227;
-    margin-bottom: 0.65rem;
-    font-size: 1.2rem;
-    font-weight: 600;
+article + article { margin-top: 1.9em; }
+article h3 { font-size: 1.14em; }
+.authors { margin-block: .42em .28em; text-wrap: pretty; }
+.authors strong { white-space: nowrap; }
+
+.figure { display: block; cursor: zoom-in; }
+.figure img { display: block; width: 100%; height: auto; }
+.figure:hover { outline: 1px solid #b9bfca; outline-offset: 4px; }
+
+.resources {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: .72em;
+    margin-top: .27em;
 }
 
-.project-card h3 a {
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 0.15rem;
+.dated {
+    display: flex;
+    align-items: baseline;
+    gap: 1em;
 }
 
-.project-card h3 a:hover {
-    border-color: #3c3227;
+.dated > span { margin-left: auto; white-space: nowrap; }
+.dated img { width: 2.5em; height: 2.5em; object-fit: contain; align-self: center; }
+.dated + .dated, .degree + .degree { margin-top: 1.15em; }
+.degree .dated { margin-bottom: .12em; }
+.dated h3 + p { margin-top: .12em; font-style: italic; }
+ul { padding-left: 1.2em; }
+li + li { margin-top: .72em; }
+#awards .gold {
+    color: #ffd700;
+    -webkit-text-stroke: .8px #997700;
+    paint-order: stroke fill;
 }
+#awards .placement { color: #c52228; }
+#awards .silver { color: #4b5159; }
 
-.project-card p {
-    color: #4a4034;
-    font-size: 0.98rem;
-}
-
-/* 页脚样式 */
 footer {
-    text-align: center;
-    color: #4b3e2f;
-    padding: 2rem 0 3rem;
-    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3em;
+    border-top: 1px solid;
+    padding-top: .75em;
+    font-size: .9em;
 }
 
-/* 响应式设计 */
-@media (max-width: 768px) {
-    header {
-        padding: 2rem 0 1.25rem;
-    }
+footer a { color: inherit; }
 
-    header h1 {
-        font-size: 1.9rem;
-    }
-
-    nav ul {
-        gap: 1rem;
-    }
-
-    main {
-        padding: 2.2rem 1rem 3rem;
-        border-left: none;
-        border-right: none;
-    }
-
-    section {
-        margin: 2rem 0;
-    }
-
-    .project-grid {
-        grid-template-columns: 1fr;
-    }
+/* Full figures remain ordinary image links when scripting is unavailable. */
+dialog {
+    width: min(94vw, 90rem);
+    max-width: none;
+    border: none;
+    padding: 1em;
+    color: inherit;
 }
 
-/* 链接样式 */
-a {
-    color: #3c3227;
-    text-decoration: none;
-    transition: color 0.2s ease;
-}
-
-a:hover {
-    color: #2c241b;
-}
-
-/* 代码样式 */
-code {
-    background: #efe8dc;
-    padding: 0.15rem 0.35rem;
-    border-radius: 2px;
-    font-family: "IBM Plex Mono", "Courier New", monospace;
-    font-size: 0.92rem;
-    color: #3c3227;
-}
-
-pre {
-    background: #efe8dc;
-    padding: 0.9rem;
-    border: 1px solid #d7cdbc;
-    overflow-x: auto;
-    margin: 1rem 0;
-}
-
-pre code {
+dialog::backdrop { background: rgb(0 0 0 / 65%); }
+dialog p { font-weight: bold; margin: 0 2em 1em 0; line-height: 1.25; }
+dialog button {
     background: none;
-    padding: 0;
+    color: var(--link);
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+dialog form button { float: right; color: inherit; font-size: 1.6em; line-height: 1; }
+dialog > button { display: block; margin: .5em auto 0; }
+#figure-view { max-height: 65dvh; overflow: auto; }
+#figure-view img {
+    display: block;
+    max-width: 100%;
+    max-height: 65dvh;
+    margin: auto;
+    cursor: zoom-in;
+}
+#figure-view.enlarged img {
+    max-width: max(68rem, 170%);
+    max-height: none;
+    cursor: zoom-out;
+}
+html:has(dialog[open]) { overflow: hidden; }
+
+@media screen and (max-width: 62rem) {
+    body { padding: 2.5rem 6vw; }
+}
+
+@media screen and (max-width: 46rem) {
+    body { font-size: 1rem; }
+    h1 { font-size: 2.25rem; }
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        column-gap: 1.35em;
+        padding-block: .3em;
+        font-size: .93em;
+    }
+    nav a { padding: .38em 0; }
+    #about { display: flow-root; }
+    .portrait { float: right; width: min(36%, 9em); margin: .2em 0 .5em 1em; }
+    #about p { text-align: left; }
+    article { display: flex; flex-direction: column; align-items: stretch; font-size: 1em; }
+    .figure { margin: 0 auto 1em; width: min(100%, 25em); }
+    .dated { flex-wrap: wrap; gap: .12em .8em; }
+    .degree .dated { display: block; }
+    #internships .dated { display: grid; grid-template-columns: auto 1fr; }
+    .dated img { grid-row: span 2; }
+    .dated > span { font-size: .94em; }
+    #internships .dated > span { margin-left: 0; }
+    li .dated p { flex: 1; }
+}
+
+@media screen and (max-width: 33rem) {
+    nav { padding-inline: max(0px, 50% - 11em); }
+}
+
+@media screen and (max-width: 23rem) {
+    h2 { font-size: 1.32em; }
+    h2::before { margin-right: .7em; }
+    nav { font-size: .84em; }
+    .resources { column-gap: .5em; }
+}
+
+@page {
+    size: A4;
+    margin: 18mm 20mm;
+    @bottom-center {
+        content: counter(page);
+        font: 10pt "Latin Modern", serif;
+    }
+}
+
+@media print {
+    html { font-size: 9pt; --link: black; }
+    body { padding: 0; max-width: none; }
+    nav, dialog, footer a { display: none; }
+    section { margin-top: 1.35em; }
+    h2 { break-after: avoid; }
+    article, .dated, section:not(#publications) { break-inside: avoid; }
+    article + article { margin-top: 1.35em; }
+    footer { margin-top: 1.5em; justify-content: center; }
 }
